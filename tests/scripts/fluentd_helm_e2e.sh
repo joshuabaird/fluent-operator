@@ -24,6 +24,12 @@ function build_image() {
   pushd "$PROJECT_ROOT" >/dev/null
   make build-op-amd64 "FO_IMG=$IMAGE_NAME:$IMAGE_TAG"
   kind load docker-image "$IMAGE_NAME:$IMAGE_TAG" --name "$KIND_CLUSTER"
+
+  # The new Fluentd image isn't published until a version bump is merged
+  local fd_img
+  fd_img="ghcr.io/fluent/fluent-operator/fluentd:v$(cat cmd/fluent-watcher/fluentd/VERSION)"
+  make build-fd-amd64 "FD_IMG=$fd_img"
+  kind load docker-image "$fd_img" --name "$KIND_CLUSTER"
   popd >/dev/null
 }
 
