@@ -35,7 +35,7 @@ spec:
       bind: 0.0.0.0
       port: 24224
   replicas: 1
-  image: ghcr.io/fluent/fluent-operator/fluentd:v1.19.4
+  image: ghcr.io/fluent/fluent-operator/fluentd:v1.20.1
   fluentdCfgSelector:
     matchLabels:
       label.config.fluentd.fluent.io/enabled: "true"

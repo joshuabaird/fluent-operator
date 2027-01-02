@@ -17,7 +17,7 @@ LABEL org.opencontainers.image.description="A Fluentd image for use with fluent-
 USER root
 
 RUN buildDeps="make gcc g++ libc-dev" \
- && pluginDeps="rdkafka" \
+ && pluginDeps="rdkafka yajl-ruby" \
  && apt-get update \
  && apt-get install -y --no-install-recommends $buildDeps \
  && gem install $pluginDeps \
@@ -48,6 +48,9 @@ RUN buildDeps="make gcc g++ libc-dev" \
  COPY ./cmd/fluent-watcher/fluentd/etc/app.conf /fluentd/etc/
 
  COPY --from=builder /fluentd/fluentd-watcher /fluentd/bin/fluentd-watcher
+
+ # Fluentd 1.20.1 no longer loads yajl, but fluent-plugin-elasticsearch still needs it
+ ENV RUBYOPT="-ryajl"
 
  USER fluent
 
